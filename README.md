@@ -69,12 +69,12 @@ family_tree/
 
 🗺️ Roadmap
 
-☐ 🖼️ Photo upload for each person.
-☐ 🕸️ Interactive tree using D3.js (zoom, drag).
-☐ 💑 Spouse relationships and displaying them on the same level.
-☐ 📄 Export tree to PDF or image.
-☐ 📥 Import data from GEDCOM format.
-☐ 🌐 Deploy on Render.com or PythonAnywhere.
+- ☐ 🖼️ Photo upload for each person.
+- ☐ 🕸️ Interactive tree using D3.js (zoom, drag).
+- ☐ 💑 Spouse relationships and displaying them on the same level.
+- ☐ 📄 Export tree to PDF or image.
+- ☐ 📥 Import data from GEDCOM format.
+- ☐ 🌐 Deploy on Render.com or PythonAnywhere.
 
 ---
 
