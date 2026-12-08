@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% macro render_node(node) %}
+    <div class="tree-item">
+        <div class="tree-card {% if node.gender == 'm' %}male{% elif node.gender == 'f' %}female{% endif %}">
+            {% if node.gender == 'm' %}👨{% elif node.gender == 'f' %}👩{% else %}👤{% endif %}
+            <b>{{ node.name }}</b>
+            {% if node.birth_date %}<span class="muted"> ({{ node.birth_date }})</span>{% endif %}
+        </div>
+        {% if node.children %}
+            <div class="tree-children">
+                {% for child in node.children %}
+                    {{ render_node(child) }}
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{% block content %}
+<h1>🌳 Семейное дерево</h1>
+
+<div class="card tree-container">
+    {% if tree %}
+        {% for root in tree %}
+            {{ render_node(root) }}
+        {% endfor %}
+    {% else %}
+        <p class="muted">📭 Дерево пустое. Добавь людей и связи!</p>
+    {% endif %}
+</div>
+{% endblock %}
