@@ -32,7 +32,7 @@
 
 ### 1. Клонируйте репозиторий
 ```bash
-git clone https://github.com/ВАШ_НИК/family-tree.git
+git clone https://github.com/godzelihvlad895-wq/family-tree.git
 cd family-tree
 ```
 
