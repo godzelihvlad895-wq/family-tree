@@ -1,3 +1,5 @@
+
+```markdown
 # 🌳 Family Tree / Семейное Дерево
 
 **Language / Язык:** [🇬🇧 English](#english) | [🇷🇺 Русский](#russian)
@@ -16,6 +18,7 @@ A web application for creating, storing, and visualizing genealogical trees. Sup
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
 ### ✨ Features
+
 - 🔐 **Multi-user system**: each family has its own login and password.
 - 🛡️ **Data isolation**: families cannot see each other's trees.
 - 👥 **People management**: add, edit, and delete relatives.
@@ -23,12 +26,14 @@ A web application for creating, storing, and visualizing genealogical trees. Sup
 - 📱 **Responsive design**: easy to use on both PC and mobile.
 
 ### 🛠️ Tech Stack
+
 - **Backend:** Python, Flask
 - **Database:** SQLite (stored in a single file)
 - **Frontend:** HTML5, CSS3, Jinja2
 - **Security:** Password hashing via `werkzeug.security`
 
 ### 🚀 How to run
+
 1. **Clone the repository:**
    ```bash
    git clone https://github.com/godzelihvlad895-wq/family-tree.git
@@ -37,7 +42,7 @@ A web application for creating, storing, and visualizing genealogical trees. Sup
 
 2. Install dependencies:
    ```bash
-   pip iflask
+   pip install flask
    ```
 3. Run the server:
    ```bash
@@ -53,10 +58,10 @@ family_tree/
 ├── app.py                 # Main application file (routes, DB)
 ├── family_web.db          # Database (created automatically)
 ├── templates/             # HTML templates
-│   ├── base.html          # Base template (navigation, styles)
+│   ├── base.html          # Base template
 │   ├── login.html         # Login page
 │   ├── register.html      # Registration page
-│   ├── dashboard.html     # Main dashboard (statistics)
+│   ├── dashboard.html     # Main dashboard
 │   ├── people.html        # People management
 │   └── tree.html          # Tree visualization
 └── static/                # Static files
@@ -79,6 +84,11 @@ family_tree/
 🇷🇺 Русский
 
 Веб-приложение для создания, хранения и визуализации генеалогических деревьев. Поддерживает несколько независимых семейных аккаунтов с полной изоляцией данных.
+
+https://img.shields.io/badge/Python-3.10+-blue?logo=python
+https://img.shields.io/badge/Flask-2.3+-black?logo=flask
+https://img.shields.io/badge/Database-SQLite-green
+https://img.shields.io/badge/License-MIT-yellow
 
 ✨ Возможности
 
@@ -117,33 +127,37 @@ family_tree/
 
 ```text
 family_tree/
-├── app.py                 # Главный файл приложения (маршруты, БД)
+├── app.py                 # Главный файл приложения
 ├── family_web.db          # База данных (создается автоматически)
 ├── templates/             # HTML-шаблоны
-│   ├── base.html          # Базовый шаблон (навигация, стили)
+│   ├── base.html          # Базовый шаблон
 │   ├── login.html         # Страница входа
 │   ├── register.html      # Страница регистрации
-│   ├── dashboard.html     # Главная панель (статистика)
+│   ├── dashboard.html     # Главная панель
 │   ├── people.html        # Управление людьми
 │   └── tree.html          # Визуализация дерева
 └── static/                # Статические файлы
     └── style.css          # Стили приложения
 ```
 
-### 🗺️ Планы на будущее (Roadmap)
+🗺️ Планы на будущее (Roadmap)
 
-- [ ] 🖼️ **Загрузка фотографий** для каждого человека.
-- [ ] 🕸️ **Интерактивное дерево** с использованием D3.js (зум, перетаскивание).
-- [ ] 💑 **Связи супругов** и отображение их на одном уровне.
-- [ ] 📄 **Экспорт дерева** в PDF или изображение.
-- [ ] 📥 **Импорт данных** из формата GEDCOM.
-- [ ] 🌐 **Деплой** на Render.com или PythonAnywhere.
+☐ 🖼️ Загрузка фотографий для каждого человека.
+☐ 🕸️ Интерактивное дерево с использованием D3.js (зум, перетаскивание).
+☐ 💑 Связи супругов и отображение их на одном уровне.
+☐ 📄 Экспорт дерева в PDF или изображение.
+☐ 📥 Импорт данных из формата GEDCOM.
+☐ 🌐 Деплой на Render.com или PythonAnywhere.
 
 ---
 
 🤝 Author / Автор
 
-Created with ❤️ and Python / Создано с ❤️ и Python. 
+Created with ❤️ and Python / Создано с ❤️ и Python.
 If you like the project, give it a ⭐️ on GitHub! / Если проект понравился — поставь ⭐️ на GitHub!
 
 ```
+
+***
+
+Теперь у тебя будет идеальная симметрия: и в английской, и в русской части будут красивые бейджи, ровные списки и аккуратные чек-боксы. Забирай! 🥺❤️
