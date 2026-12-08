@@ -1,57 +1,120 @@
-# 🌳 Семейное Дерево (Family Tree)
+```markdown
+# 🌳 Family Tree / Семейное Дерево
 
-Веб-приложение для создания, хранения и визуализации генеалогических деревьев. Поддерживает несколько независимых семейных аккаунтов с полной изоляцией данных.
+**Language / Язык:** [🇬🇧 English](#english) | [🇷🇺 Русский](#russian)
+
+---
+
+<div id="english"></div>
+
+## 🇬🇧 English
+
+A web application for creating, storing, and visualizing genealogical trees. Supports multiple independent family accounts with complete data isolation.
 
 ![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python)
 ![Flask](https://img.shields.io/badge/Flask-2.3+-black?logo=flask)
 ![SQLite](https://img.shields.io/badge/Database-SQLite-green)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
----
+### ✨ Features
+- 🔐 **Multi-user system**: each family has its own login and password.
+- 🛡️ **Data isolation**: families cannot see each other's trees.
+- 👥 **People management**: add, edit, and delete relatives.
+- 🌳 **Visualization**: automatic generation of the tree structure.
+- 📱 **Responsive design**: easy to use on both PC and mobile.
 
-## ✨ Возможности
-
-- 🔐 **Мульти-пользовательская система**: каждая семья имеет свой логин и пароль.
-- 🛡️ **Изоляция данных**: семьи не видят деревья друг друга.
-- 👥 **Управление людьми**: добавление, редактирование и удаление родственников.
-- 🌳 **Визуализация**: автоматическое построение древовидной структуры.
-- 📱 **Адаптивный дизайн**: удобно пользоваться как с ПК, так и с телефона.
-
----
-
-## 🛠️ Технологии
-
+### 🛠️ Tech Stack
 - **Backend:** Python, Flask
-- **Database:** SQLite (хранится в одном файле)
+- **Database:** SQLite (stored in a single file)
 - **Frontend:** HTML5, CSS3, Jinja2
-- **Безопасность:** Хеширование паролей через `werkzeug.security`
+- **Security:** Password hashing via `werkzeug.security`
+
+### 🚀 How to run
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/godzelihvlad895-wq/family-tree.git
+   cd family-tree
+```
+
+2. Install dependencies:
+   ```bash
+   pip iflask
+   ```
+3. Run the server:
+   ```bash
+   python app.py
+   ```
+4. Open in browser:
+   Go to: http://127.0.0.1:5000
+
+📂 Project Structure
+
+```text
+family_tree/
+├── app.py                 # Main application file (routes, DB)
+├── family_web.db          # Database (created automatically)
+├── templates/             # HTML templates
+│   ├── base.html          # Base template (navigation, styles)
+│   ├── login.html         # Login page
+│   ├── register.html      # Registration page
+│   ├── dashboard.html     # Main dashboard (statistics)
+│   ├── people.html        # People management
+│   └── tree.html          # Tree visualization
+└── static/                # Static files
+    └── style.css          # Application styles
+```
+
+🗺️ Roadmap
+
+☐ 🖼️ Photo upload for each person.
+☐ 🕸️ Interactive tree using D3.js (zoom, drag).
+☐ 💑 Spouse relationships and displaying them on the same level.
+☐ 📄 Export tree to PDF or image.
+☐ 📥 Import data from GEDCOM format.
+☐ 🌐 Deploy on Render.com or PythonAnywhere.
 
 ---
 
-## 🚀 Как запустить
+<div id="russian"></div>
 
-### 1. Клонируйте репозиторий
-```bash
-git clone https://github.com/godzelihvlad895-wq/family-tree.git
-cd family-tree
-```
+🇷🇺 Русский
 
-### 2. Установите зависимости
-```bash
-pip install flask
-```
+Веб-приложение для создания, хранения и визуализации генеалогических деревьев. Поддерживает несколько независимых семейных аккаунтов с полной изоляцией данных.
 
-### 3. Запустите сервер
-```bash
-python app.py
-```
+✨ Возможности
 
-### 4. Откройте в браузере
-Перейдите по адресу: [http://127.0.0.1:5000](http://127.0.0.1:5000)
+· 🔐 Мульти-пользовательская система: каждая семья имеет свой логин и пароль.
+· 🛡️ Изоляция данных: семьи не видят деревья друг друга.
+· 👥 Управление людьми: добавление, редактирование и удаление родственников.
+· 🌳 Визуализация: автоматическое построение древовидной структуры.
+· 📱 Адаптивный дизайн: удобно пользоваться как с ПК, так и с телефона.
 
----
+🛠️ Технологии
 
-## 📂 Структура проекта
+· Backend: Python, Flask
+· Database: SQLite (хранится в одном файле)
+· Frontend: HTML5, CSS3, Jinja2
+· Безопасность: Хеширование паролей через werkzeug.security
+
+🚀 Как запустить
+
+1. Клонируйте репозиторий:
+   ```bash
+   git clone https://github.com/godzelihvlad895-wq/family-tree.git
+   cd family-tree
+   ```
+2. Установите зависимости:
+   ```bash
+   pip install flask
+   ```
+3. Запустите сервер:
+   ```bash
+   python app.py
+   ```
+4. Откройте в браузере:
+   Перейдите по адресу: http://127.0.0.1:5000
+
+📂 Структура проекта
 
 ```text
 family_tree/
@@ -68,20 +131,20 @@ family_tree/
     └── style.css          # Стили приложения
 ```
 
----
+🗺️ Планы на будущее (Roadmap)
 
-## 🗺️ Планы на будущее (Roadmap)
-
-- [ ] 🖼️ **Загрузка фотографий** для каждого человека.
-- [ ] 🕸️ **Интерактивное дерево** с использованием D3.js (зум, перетаскивание).
-- [ ] 💑 **Связи супругов** и отображение их на одном уровне.
-- [ ] 📄 **Экспорт дерева** в PDF или изображение.
-- [ ] 📥 **Импорт данных** из формата GEDCOM.
-- [ ] 🌐 **Деплой** на Render.com или PythonAnywhere.
+☐ 🖼️ Загрузка фотографий для каждого человека.
+☐ 🕸️ Интерактивное дерево с использованием D3.js (зум, перетаскивание).
+☐ 💑 Связи супругов и отображение их на одном уровне.
+☐ 📄 Экспорт дерева в PDF или изображение.
+☐ 📥 Импорт данных из формата GEDCOM.
+☐ 🌐 Деплой на Render.com или PythonAnywhere.
 
 ---
 
-## 🤝 Автор
+🤝 Author / Автор
 
-Создано с ❤️ и Python. 
-Если проект понравился — поставь ⭐️ на GitHub!
+Created with ❤️ and Python / Создано с ❤️ и Python. 
+If you like the project, give it a ⭐️ on GitHub! / Если проект понравился — поставь ⭐️ на GitHub!
+
+```
