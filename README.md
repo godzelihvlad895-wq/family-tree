@@ -80,29 +80,29 @@ family_tree/
 
 <div id="russian"></div>
 
-🇷🇺 Русский
+### 🇷🇺 Русский
 
 Веб-приложение для создания, хранения и визуализации генеалогических деревьев. Поддерживает несколько независимых семейных аккаунтов с полной изоляцией данных.
 
-https://img.shields.io/badge/Python-3.10+-blue?logo=python
-https://img.shields.io/badge/Flask-2.3+-black?logo=flask
-https://img.shields.io/badge/Database-SQLite-green
-https://img.shields.io/badge/License-MIT-yellow
+![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python)
+![Flask](https://img.shields.io/badge/Flask-2.3+-black?logo=flask)
+![SQLite](https://img.shields.io/badge/Database-SQLite-green)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 
-✨ Возможности
+### ✨ Возможности
 
-· 🔐 Мульти-пользовательская система: каждая семья имеет свой логин и пароль.
-· 🛡️ Изоляция данных: семьи не видят деревья друг друга.
-· 👥 Управление людьми: добавление, редактирование и удаление родственников.
-· 🌳 Визуализация: автоматическое построение древовидной структуры.
-· 📱 Адаптивный дизайн: удобно пользоваться как с ПК, так и с телефона.
+- 🔐 **Мульти-пользовательская система**: каждая семья имеет свой логин и пароль.
+- 🛡️ **Изоляция данных**: семьи не видят деревья друг друга.
+- 👥 **Управление людьми**: добавление, редактирование и удаление родственников.
+- 🌳 **Визуализация**: автоматическое построение древовидной структуры.
+- 📱 **Адаптивный дизайн**: удобно пользоваться как с ПК, так и с телефона.
 
-🛠️ Технологии
+### 🛠️ Технологии
 
-· Backend: Python, Flask
-· Database: SQLite (хранится в одном файле)
-· Frontend: HTML5, CSS3, Jinja2
-· Безопасность: Хеширование паролей через werkzeug.security
+- **Backend:** Python, Flask
+- **Database:** SQLite (хранится в одном файле)
+- **Frontend:** HTML5, CSS3, Jinja2
+- **Безопасность:** Хеширование паролей через `werkzeug.security`
 
 🚀 Как запустить
 
