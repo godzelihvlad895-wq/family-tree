@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>👥 Люди в дереве</h1>
+
+<div class="card">
+    <h2>➕ Добавить нового</h2>
+    <form method="POST" action="/people/add">
+        <input type="text" name="name" placeholder="Имя" required>
+        <input type="date" name="birth_date">
+        <select name="gender">
+            <option value="">Пол не указан</option>
+            <option value="m">👨 Мужской</option>
+            <option value="f">👩 Женский</option>
+        </select>
+        <button type="submit">Добавить</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>📋 Список</h2>
+    {% if people %}
+        {% for p in people %}
+        <div class="person-row">
+            <span>
+                {% if p['gender'] == 'm' %}👨{% elif p['gender'] == 'f' %}👩{% else %}👤{% endif %}
+                <b>{{ p['name'] }}</b>
+                {% if p['birth_date'] %}<span class="muted">({{ p['birth_date'] }})</span>{% endif %}
+            </span>
+            <a href="/people/delete/{{ p['id'] }}" class="btn-danger" 
+               onclick="return confirm('Удалить {{ p['name'] }}?')">🗑</a>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="muted">📭 Пока никого нет. Добавь первого!</p>
+    {% endif %}
+</div>
+{% endblock %}
