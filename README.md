@@ -154,5 +154,3 @@ family_tree/
 
 Created with ❤️ and Python / Создано с ❤️ и Python.
 If you like the project, give it a ⭐️ on GitHub! / Если проект понравился — поставь ⭐️ на GitHub!
-
-```
