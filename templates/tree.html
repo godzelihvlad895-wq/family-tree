@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{# ============================================
+   МАКРОС — рисуем один узел дерева
+   (должен быть ДО использования!)
+   ============================================ #}
+{% macro render_node(person) %}
+    <li class="tree-node" data-id="{{ person.id }}" data-name="{{ person.name|lower }}">
+        <div class="person-card {{ 'male' if person.gender == 'male' else 'female' }}" 
+             data-id="{{ person.id }}">
+            
+            <div class="card-glow"></div>
+            
+            <div class="card-header">
+                <div class="avatar">
+                    <span class="avatar-icon">{{ '♂' if person.gender == 'male' else '♀' }}</span>
+                    <div class="avatar-ring"></div>
+                </div>
+                <div class="card-menu">
+                    <a href="{{ url_for('edit_person', person_id=person.id) }}" title="Редактировать">✏️</a>
+                </div>
+            </div>
+            
+            <div class="card-body">
+                <div class="person-name">{{ person.name }}</div>
+                {% if person.birth_date %}
+                    <div class="person-date">
+                        <span class="date-icon">🎂</span>
+                        {{ person.birth_date }}
+                    </div>
+                {% endif %}
+            </div>
+            
+            {% if person.children %}
+                <div class="children-count">
+                    {{ person.children|length }} {{ 'ребёнок' if person.children|length == 1 else 'детей' }}
+                </div>
+            {% endif %}
+        </div>
+
+        {% if person.children %}
+            <ul>
+                {% for child in person.children %}
+                    {{ render_node(child) }}
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </li>
+{% endmacro %}
+
+{# ============================================
+   ОСНОВНОЙ КОНТЕНТ
+   ============================================ #}
+{% block content %}
+<!-- Анимированный фон с частицами -->
+<div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+</div>
+<canvas id="particles"></canvas>
+
+<div class="tree-page">
+    <!-- Заголовок -->
+    <div class="hero">
+        <div class="hero-icon">🌳</div>
+        <h1 class="hero-title">
+            <span class="title-word">Семейное</span>
+            <span class="title-word accent">Дерево</span>
+        </h1>
+        <p class="hero-sub">Каждая линия — это история. Каждый узел — это жизнь.</p>
+    </div>
+
+    <!-- Статистика -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+                <div class="stat-num" data-target="{{ total_people }}">0</div>
+                <div class="stat-label">Человек</div>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon">🌿</div>
+            <div class="stat-info">
+                <div class="stat-num" data-target="{{ total_branches }}">0</div>
+                <div class="stat-label">Веток</div>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon">📏</div>
+            <div class="stat-info">
+                <div class="stat-num" data-target="{{ max_depth }}">0</div>
+                <div class="stat-label">Поколений</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Панель инструментов -->
+    <div class="toolbar">
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Найти человека...">
+        </div>
+        <div class="view-controls">
+            <button class="ctrl-btn" id="zoomIn" title="Приблизить">+</button>
+            <button class="ctrl-btn" id="zoomOut" title="Отдалить">−</button>
+            <button class="ctrl-btn" id="resetView" title="Сброс">⟲</button>
+        </div>
+    </div>
+
+    {% if tree %}
+        <div class="tree-wrapper">
+            <div class="tree-container" id="treeContainer">
+                <ul class="tree">
+                    {% for person in tree %}
+                        {{ render_node(person) }}
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">🌱</div>
+            <h2>Дерево ещё не посажено</h2>
+            <p>Добавь первого человека, чтобы начать строить свою историю</p>
+            <a href="{{ url_for('add_person') }}" class="cta-btn">
+                <span>🌿</span> Посадить первое дерево
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+<script src="{{ url_for('static', filename='tree.js') }}"></script>
+{% endblock %}
