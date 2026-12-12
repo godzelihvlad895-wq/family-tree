@@ -1,4 +1,3 @@
-
 # 🌳 Family Tree / Семейное Дерево
 
 **Language / Язык:** [🇬🇧 English](#english) | [🇷🇺 Русский](#russian)
@@ -20,9 +19,11 @@ A web application for creating, storing, and visualizing genealogical trees. Sup
 
 - 🔐 **Multi-user system**: each family has its own login and password.
 - 🛡️ **Data isolation**: families cannot see each other's trees.
-- 👥 **People management**: add, edit, and delete relatives.
-- 🌳 **Visualization**: automatic generation of the tree structure.
+- 👥 **Full CRUD**: Add, edit, and delete relatives with parent selection.
+- 🔔 **Flash Messages**: instant feedback on actions (success/errors).
+- 🌳 **Tree visualization**: automatic generation of the tree structure.
 - 📱 **Responsive design**: easy to use on both PC and mobile.
+- 🎨 **Modern UI**: Glassmorphism style with gradients and animations.
 
 ### 🛠️ Tech Stack
 
@@ -34,40 +35,46 @@ A web application for creating, storing, and visualizing genealogical trees. Sup
 ### 🚀 How to run
 
 1. **Clone the repository:**
-   ```bash
+```bash
    git clone https://github.com/godzelihvlad895-wq/family-tree.git
    cd family-tree
 ```
 
-2. Install dependencies:
-   ```bash
+2. **Install dependencies:**
+```bash
    pip install flask
-   ```
-3. Run the server:
-   ```bash
-   python app.py
-   ```
-4. Open in browser:
-   Go to: http://127.0.0.1:5000
-
-📂 Project Structure
-
-```text
-family_tree/
-├── app.py                 # Main application file (routes, DB)
-├── family_web.db          # Database (created automatically)
-├── templates/             # HTML templates
-│   ├── base.html          # Base template
-│   ├── login.html         # Login page
-│   ├── register.html      # Registration page
-│   ├── dashboard.html     # Main dashboard
-│   ├── people.html        # People management
-│   └── tree.html          # Tree visualization
-└── static/                # Static files
-    └── style.css          # Application styles
 ```
 
-🗺️ Roadmap
+3. **Run the server:**
+```bash
+   python app.py
+```
+
+4. **Open in browser:**
+   Go to: http://127.0.0.1:5000
+
+### 📂 Project Structure
+
+```text
+family-tree/
+├── app.py                 # Main application file (routes, DB logic)
+├── family_web.db          # Database (created automatically, add to .gitignore!)
+├── .gitignore             # Don't commit the database
+├── README.md              # This file
+├── templates/             # HTML templates
+│   ├── base.html          # Base template (layout)
+│   ├── login.html         # Login page
+│   ├── register.html      # Registration page
+│   ├── dashboard.html     # Main dashboard with stats
+│   ├── people.html        # People list with edit/delete buttons
+│   ├── add_person.html    # Add new person form (with parent selection)
+│   ├── edit_person.html   # Edit person form
+│   └── tree.html          # Tree visualization
+└── static/                # Static files
+    └── style.css          # Application styles (Glassmorphism)
+```
+
+### 🗺️ Roadmap
 
 - ☐ 🖼️ Photo upload for each person.
 - ☐ 🕸️ Interactive tree using D3.js (zoom, drag).
@@ -75,12 +82,13 @@ family_tree/
 - ☐ 📄 Export tree to PDF or image.
 - ☐ 📥 Import data from GEDCOM format.
 - ☐ 🌐 Deploy on Render.com or PythonAnywhere.
+- ☐ 🧪 Unit tests with pytest.
 
 ---
 
 <div id="russian"></div>
 
-### 🇷🇺 Русский
+## 🇷🇺 Русский
 
 Веб-приложение для создания, хранения и визуализации генеалогических деревьев. Поддерживает несколько независимых семейных аккаунтов с полной изоляцией данных.
 
@@ -93,9 +101,11 @@ family_tree/
 
 - 🔐 **Мульти-пользовательская система**: каждая семья имеет свой логин и пароль.
 - 🛡️ **Изоляция данных**: семьи не видят деревья друг друга.
-- 👥 **Управление людьми**: добавление, редактирование и удаление родственников.
+- 👥 **Полный CRUD**: добавление, редактирование и удаление родственников с выбором родителей.
+- 🔔 **Уведомления**: мгновенная обратная связь об успехе или ошибках.
 - 🌳 **Визуализация**: автоматическое построение древовидной структуры.
 - 📱 **Адаптивный дизайн**: удобно пользоваться как с ПК, так и с телефона.
+- 🎨 **Современный UI**: стиль Glassmorphism с градиентами и анимациями.
 
 ### 🛠️ Технологии
 
@@ -104,42 +114,49 @@ family_tree/
 - **Frontend:** HTML5, CSS3, Jinja2
 - **Безопасность:** Хеширование паролей через `werkzeug.security`
 
-🚀 Как запустить
+### 🚀 Как запустить
 
-1. Клонируйте репозиторий:
-   ```bash
+1. **Клонируйте репозиторий:**
+```bash
    git clone https://github.com/godzelihvlad895-wq/family-tree.git
    cd family-tree
-   ```
-2. Установите зависимости:
-   ```bash
-   pip install flask
-   ```
-3. Запустите сервер:
-   ```bash
-   python app.py
-   ```
-4. Откройте в браузере:
-   Перейдите по адресу: http://127.0.0.1:5000
-
-📂 Структура проекта
-
-```text
-family_tree/
-├── app.py                 # Главный файл приложения
-├── family_web.db          # База данных (создается автоматически)
-├── templates/             # HTML-шаблоны
-│   ├── base.html          # Базовый шаблон
-│   ├── login.html         # Страница входа
-│   ├── register.html      # Страница регистрации
-│   ├── dashboard.html     # Главная панель
-│   ├── people.html        # Управление людьми
-│   └── tree.html          # Визуализация дерева
-└── static/                # Статические файлы
-    └── style.css          # Стили приложения
 ```
 
-🗺️ Планы на будущее (Roadmap)
+2. **Установите зависимости:**
+```bash
+   pip install flask
+```
+
+3. **Запустите сервер:**
+```bash
+   python app.py
+```
+
+4. **Откройте в браузере:**
+   Перейдите по адресу: http://127.0.0.1:5000
+
+### 📂 Структура проекта
+
+```text
+family-tree/
+├── app.py                 # Главный файл приложения (маршруты, БД)
+├── family_web.db          # База данных (создается автоматически, добавьте в .gitignore!)
+├── .gitignore             # Не коммитьте базу данных
+├── README.md              # Этот файл
+├── templates/             # HTML-шаблоны
+│   ├── base.html          # Базовый шаблон (layout)
+│   ├── login.html         # Страница входа
+│   ├── register.html      # Страница регистрации
+│   ├── dashboard.html     # Главная панель со статистикой
+│   ├── people.html        # Список людей с кнопками редактирования/удаления
+│   ├── add_person.html    # Форма добавления (с выбором родителя)
+│   ├── edit_person.html   # Форма редактирования
+│   └── tree.html          # Визуализация дерева
+└── static/                # Статические файлы
+    └── style.css          # Стили приложения (Glassmorphism)
+```
+
+### 🗺️ Планы на будущее (Roadmap)
 
 - ☐ 🖼️ Загрузка фотографий для каждого человека.
 - ☐ 🕸️ Интерактивное дерево с использованием D3.js (зум, перетаскивание).
@@ -147,10 +164,22 @@ family_tree/
 - ☐ 📄 Экспорт дерева в PDF или изображение.
 - ☐ 📥 Импорт данных из формата GEDCOM.
 - ☐ 🌐 Деплой на Render.com или PythonAnywhere.
+- ☐ 🧪 Юнит-тесты с pytest.
 
 ---
 
-🤝 Author / Автор
+### 📄 License / Лицензия
 
-Created with ❤️ and Python / Создано с ❤️ и Python.
-If you like the project, give it a ⭐️ on GitHub! / Если проект понравился — поставь ⭐️ на GitHub!
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+
+Этот проект распространяется под лицензией MIT. Подробности в файле [LICENSE](LICENSE).
+
+### 🤝 Contributing / Как помочь
+
+Pull requests are welcome! For major changes, please open an issue first to discuss what you would like to change.
+
+Пулл-реквесты приветствуются! Для крупных изменений сначала открой issue, чтобы обсудить.
+
+---
+
+Made with ❤️ by [godzelihvlad895-wq](https://github.com/godzelihvlad895-wq)
