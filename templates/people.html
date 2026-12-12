@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>👥 Люди в дереве</h1>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for message in messages %}
+      <div class="flash-message">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="card">
+    <a href="/people/add" class="btn-primary">➕ Добавить нового</a>
+</div>
+
+<div class="card">
+    <h2>📋 Список</h2>
+    {% if people %}
+        {% for p in people %}
+        <div class="person-row">
+            <span>
+                {% if p.gender == 'm' %}👨{% elif p.gender == 'f' %}👩{% else %}👤{% endif %}
+                <b>{{ p.name }}</b>
+                {% if p.birth_date %}<span class="muted">({{ p.birth_date }})</span>{% endif %}
+            </span>
+            <div class="person-actions">
+                <a href="/people/edit/{{ p.id }}" class="btn-edit" title="Редактировать">✏️</a>
+                <a href="/people/delete/{{ p.id }}" class="btn-danger"
+                   onclick="return confirm('Удалить {{ p.name }}?')" title="Удалить">🗑️</a>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="muted">📭 Пока никого нет. Добавь первого!</p>
+    {% endif %}
+</div>
+{% endblock %}

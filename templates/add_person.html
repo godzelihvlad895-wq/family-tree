@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>➕ Добавить члена семьи</h2>
+    
+    <form method="POST" class="glass-form">
+        <label>Имя *</label>
+        <input type="text" name="name" required placeholder="Иван Иванов">
+        
+        <label>Дата рождения</label>
+        <input type="date" name="birth_date">
+        
+        <label>Пол</label>
+        <select name="gender">
+            <option value="">-- Выбрать --</option>
+            <option value="male">Мужской</option>
+            <option value="female">Женский</option>
+        </select>
+        
+        <label>Родитель (необязательно)</label>
+        <select name="parent_id">
+            <option value="">-- Без родителя (корень дерева) --</option>
+            {% for person in people %}
+                <option value="{{ person['id'] }}">{{ person['name'] }}</option>
+            {% endfor %}
+        </select>
+        
+        <button type="submit">Добавить</button>
+    </form>
+</div>
+{% endblock %}

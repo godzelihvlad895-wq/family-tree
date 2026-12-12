@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>✏️ Редактировать: {{ person['name'] }}</h2>
+    
+    <form method="POST" class="glass-form">
+        <label>Имя *</label>
+        <input type="text" name="name" required value="{{ person['name'] }}">
+        
+        <label>Дата рождения</label>
+        <input type="date" name="birth_date" value="{{ person['birth_date'] or '' }}">
+        
+        <label>Пол</label>
+        <select name="gender">
+            <option value="">-- Выбрать --</option>
+            <option value="male" {% if person['gender'] == 'male' %}selected{% endif %}>Мужской</option>
+            <option value="female" {% if person['gender'] == 'female' %}selected{% endif %}>Женский</option>
+        </select>
+        
+        <label>Родитель (необязательно)</label>
+        <select name="parent_id">
+            <option value="">-- Без родителя --</option>
+            {% for p in people %}
+                <option value="{{ p['id'] }}" {% if current_parent_id == p['id'] %}selected{% endif %}>{{ p['name'] }}</option>
+            {% endfor %}
+        </select>
+        
+        <button type="submit">Сохранить</button>
+    </form>
+</div>
+{% endblock %}

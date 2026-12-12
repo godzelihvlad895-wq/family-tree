@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>👋 Добро пожаловать, {{ session.tree_name }}!</h1>
+
+<div class="stats">
+    <div class="stat-card">
+        <div class="stat-num">{{ people_count }}</div>
+        <div class="stat-label">👥 Людей в дереве</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-num">{{ rel_count }}</div>
+        <div class="stat-label">🔗 Связей</div>
+    </div>
+</div>
+
+<div class="actions">
+    <a href="/people" class="btn">👤 Добавить человека</a>
+    <a href="/tree" class="btn btn-primary">🌳 Смотреть дерево</a>
+</div>
+{% endblock %}
