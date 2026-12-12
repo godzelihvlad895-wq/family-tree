@@ -1,0 +1,25 @@
+# База данных (главное!)
+family_web.db
+*.db
+
+# Временные файлы Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Виртуальное окружение (если будешь использовать)
+venv/
+env/
+
+# IDE файлы
+.vscode/
+.idea/
+*.swp
+
+# Логи
+*.log
+
+# OS файлы
+.DS_Store
+Thumbs.db
